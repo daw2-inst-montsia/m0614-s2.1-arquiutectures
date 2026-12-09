@@ -17,7 +17,7 @@ En les variants distribuïdes, el servei d'estoc també comprova i descompta uni
 
 - LLIBRETA: 20 unitats
 - BOLIGRAF: 30 unitats
-- Cada execució comença amb dades en memòria, llevat que el codi indique una base SQLite.
+- Les dades s'emmagatzemen en memòria; en reiniciar l'aplicació, es perden.
 
 ## Hipòtesis per a la comparació
 
