@@ -76,7 +76,7 @@ Client-servidor s'explica com a model general en els diagrames. MVC es presenta 
 
 ```text
 monolitica/       aplicació concentrada en un mòdul
-capes/            presentació, negoci i persistència separats
+capes/            presentació, negoci i accés a dades separats
 serveis_web/      API HTTP consumida per una interfície web
 microserveis/     client web, servei de comandes i servei d'estoc
 serverless/       funció independent i adaptador local
@@ -86,3 +86,7 @@ mvc/              vista, controlador i model
 shared/           plantilla i estils compartits
 docs/             cas, diagrames i comparació
 ```
+
+## Referència
+
+El plantejament pren com a referència el capítol [03-arquitecturas.md](https://github.com/joseluisgs/DespliegueAplicacionesWeb-03-2025-2026/blob/master/03-arquitecturas.md) de José Luis González Sánchez.
