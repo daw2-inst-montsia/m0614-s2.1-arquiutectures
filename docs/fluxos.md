@@ -56,12 +56,21 @@ flowchart LR
 ## Microserveis
 
 ```mermaid
-flowchart LR
-  C["Client web"] -->|"HTTP"| O["Servei de comandes"]
-  O -->|"GET producte"| K["Servei de catàleg"]
-  K -->|"200 / 404"| O
-  O -->|"si producte vàlid i quantitat positiva"| D["Memòria de comandes"]
-  D -->|"201 / error"| C
+flowchart TB
+  browser["Navegador"]
+  client["Client web"]
+  orders["Servei de comandes"]
+  catalog["Servei de catàleg"]
+  memory["Memòria de comandes"]
+
+  browser -->|"1. HTTP: dades de la comanda"| client
+  client -->|"2. POST /orders"| orders
+  orders -->|"3. GET del producte"| catalog
+  catalog -->|"4. HTTP 200 o 404"| orders
+  orders -->|"5. Si producte i quantitat són vàlids"| memory
+  memory -->|"6. Comanda registrada"| orders
+  orders -->|"7. JSON: 201, 404, 422 o 503"| client
+  client -->|"8. HTML: confirmació o error"| browser
 ```
 
 La comunicació client–comandes i comandes–catàleg és per xarxa dins de Compose. La llista d'ordres només existeix al procés de comandes. Si el catàleg no respon, no es crea la comanda i el servei de comandes retorna 503.
