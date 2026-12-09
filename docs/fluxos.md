@@ -60,17 +60,22 @@ flowchart TB
   browser["Navegador"]
   client["Client web"]
   orders["Servei de comandes"]
+  quantity["Validar quantitat"]
   catalog["Servei de catàleg"]
   memory["Memòria de comandes"]
+  error["Resposta d'error"]
 
   browser -->|"1. HTTP: dades de la comanda"| client
   client -->|"2. POST /orders"| orders
-  orders -->|"3. GET del producte"| catalog
-  catalog -->|"4. HTTP 200 o 404"| orders
-  orders -->|"5. Si producte i quantitat són vàlids"| memory
-  memory -->|"6. Comanda registrada"| orders
-  orders -->|"7. JSON: 201, 404, 422 o 503"| client
-  client -->|"8. HTML: confirmació o error"| browser
+  orders --> quantity
+  quantity -->|"quantitat invàlida: 422"| error
+  quantity -->|"quantitat vàlida: GET del producte"| catalog
+  catalog -->|"producte desconegut: 404"| error
+  catalog -->|"producte existent"| memory
+  memory -->|"comanda registrada"| orders
+  orders -->|"JSON: 201 o error"| client
+  error -->|"422, 404 o 503"| client
+  client -->|"HTML: confirmació o error"| browser
 ```
 
 La comunicació client–comandes i comandes–catàleg és per xarxa dins de Compose. La llista d'ordres només existeix al procés de comandes. Si el catàleg no respon, no es crea la comanda i el servei de comandes retorna 503.
