@@ -106,8 +106,8 @@ El servei web és al port 8000; comandes i catàleg només són accessibles dins
 2. Prova producte desconegut i quantitat no vàlida; verifica que no s'afigen comandes.
 3. Reinicia l'aplicació i observa que la memòria torna a estar buida.
 4. Segueix en `docs/fluxos.md` els fitxers i components que participen.
-5. Compara les quatre arquitectures de la taula principal a `docs/comparativa.md`; la resta de conceptes s'analitzen a banda.
-6. Executa microserveis i identifica la petició de xarxa cap al catàleg.
+5. Executa microserveis i identifica la petició de xarxa cap al catàleg.
+6. Compara les quatre arquitectures de la taula principal a `docs/comparativa.md`; la resta de conceptes s'analitzen a banda.
 
 ## Límit de les simulacions
 
