@@ -1,0 +1,4 @@
+{% extends "order_form.html" %}{% block extra %}<script>
+// El navegador envia JSON a l'API HTTP i mostra la resposta que rep.
+document.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product_code:f.get('product_code'),quantity:Number(f.get('quantity'))})});const d=await r.json();const box=document.createElement('p');box.className=r.ok?'notice':'error';box.textContent=r.ok?`Comanda ${d.id} creada: ${d.product} × ${d.quantity}.`:d.detail;document.querySelector('main').prepend(box);if(r.ok)setTimeout(()=>location.reload(),700)});
+</script>{% endblock %}

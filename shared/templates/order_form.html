@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title or 'Botiga didàctica' }}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><p class="eyebrow">M0614 · {{ architecture or 'Cas comú' }}</p><h1>{{ title or 'Crear una comanda' }}</h1><p>Tria un producte i una quantitat. No hi ha gestió d'estoc ni pagament.</p>
+{% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/orders/form"><label for="product">Producte</label><select name="product_code" id="product" required>{% for code,name in products %}<option value="{{ code }}">{{ name }} ({{ code }})</option>{% endfor %}</select><label for="quantity">Quantitat</label><input id="quantity" name="quantity" type="number" step="1" required><button>Crear comanda</button></form>
+<h2>Comandes d'aquest procés</h2>{% if orders %}<ul>{% for order in orders %}<li><strong>{{ order.id }}</strong> · {{ order.product }} · quantitat {{ order.quantity }}</li>{% endfor %}</ul>{% else %}<p class="muted">Encara no hi ha comandes.</p>{% endif %}<p class="links"><a href="/docs">Documentació de l'API</a> · <a href="/api/orders">Consultar JSON</a></p>{% block extra %}{% endblock %}</main></body></html>

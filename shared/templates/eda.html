@@ -1,0 +1,1 @@
+{% extends "order_form.html" %}{% block extra %}<h2>Auditoria del consumidor</h2><p>Bus local síncron: el productor espera el consumidor abans de respondre.</p>{% if audit %}<ul>{% for event in audit %}<li>{{ event.event }} · comanda {{ event.order_id }}</li>{% endfor %}</ul>{% else %}<p class="muted">Encara no s'ha consumit cap esdeveniment.</p>{% endif %}{% endblock %}
