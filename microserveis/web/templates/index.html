@@ -1,0 +1,4 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Microserveis</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><p class="eyebrow">{{ architecture }}</p><h1>Crear una comanda</h1><p>El client web envia la petició al servei de comandes; aquest consulta el servei d'estoc.</p>
+<form method="post" action="/orders"><label>Producte</label><select name="product"><option value="LLIBRETA">Llibreta</option><option value="BOLIGRAF">Bolígraf</option></select><label>Quantitat</label><input name="quantity" type="number" value="1" min="1"><button>Crear comanda</button></form>
+{% if message %}<p class="message">{{ message }}</p>{% endif %}{% if order %}<p class="order">Comanda #{{ order.id }} · {{ order.product }} × {{ order.quantity }}</p>{% endif %}</main></body></html>

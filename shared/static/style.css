@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fa; color: #172033; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 680px; margin: 8vh auto; padding: 2rem; background: white; border-radius: 14px; box-shadow: 0 8px 32px #17203312; }
+h1 { margin: 0 0 .5rem; font-size: 2rem; }
+.eyebrow { color: #3156a4; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+label { display: block; margin-top: 1rem; font-weight: 650; }
+input, select, button { width: 100%; padding: .7rem; margin-top: .35rem; border: 1px solid #b9c3d2; border-radius: 7px; font: inherit; }
+button { margin-top: 1.25rem; color: white; background: #2456a6; border: 0; font-weight: 700; cursor: pointer; }
+.message, .order { padding: .75rem; background: #eef6ff; border-left: 4px solid #2456a6; }

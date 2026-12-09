@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Client i API</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main><p class="eyebrow">{{ architecture }}</p><h1>Crear una comanda</h1>
+<p>El navegador envia JSON a <code>POST /api/orders</code> i rep JSON.</p>
+<label for="product">Producte</label><select id="product"><option>LLIBRETA</option><option>BOLIGRAF</option></select>
+<label for="quantity">Quantitat</label><input id="quantity" type="number" value="1" min="1">
+<button id="send">Enviar a l'API</button><p id="result" class="message"></p>
+<script>
+document.querySelector("#send").addEventListener("click", async () => {
+  const response = await fetch("/api/orders", {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({product:document.querySelector("#product").value,
+      quantity:Number(document.querySelector("#quantity").value)})});
+  const data = await response.json();
+  document.querySelector("#result").textContent = data.message + (data.order ? " ID: " + data.order.id : "");
+});
+</script></main></body></html>

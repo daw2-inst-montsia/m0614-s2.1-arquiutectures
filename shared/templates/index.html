@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Crear una comanda" }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">{{ architecture or "Exemple d'arquitectura" }}</p>
+    <h1>Crear una comanda</h1>
+    <p>Tria un producte i una quantitat. Després segueix el recorregut de la petició en el codi.</p>
+    <form method="post" action="{{ form_action or '/orders' }}">
+      <label for="product">Producte</label>
+      <select id="product" name="product">
+        <option value="LLIBRETA">Llibreta</option>
+        <option value="BOLIGRAF">Bolígraf</option>
+      </select>
+      <label for="quantity">Quantitat</label>
+      <input id="quantity" name="quantity" type="number" value="1" min="1" required>
+      <button type="submit">Crear comanda</button>
+    </form>
+    {% if message %}<p class="message">{{ message }}</p>{% endif %}
+    {% if order %}<p class="order">Comanda #{{ order.id }} · {{ order.product }} × {{ order.quantity }}</p>{% endif %}
+    {% if orders %}
+    <h2>Comandes d'aquesta execució</h2>
+    <ul>{% for item in orders %}<li>#{{ item.id }} — {{ item.product }} × {{ item.quantity }}</li>{% endfor %}</ul>
+    {% endif %}
+  </main>
+</body>
+</html>
