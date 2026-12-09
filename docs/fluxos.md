@@ -88,11 +88,11 @@ sequenceDiagram
     participant B as Navegador
     participant A as Adaptador HTTP local
     participant F as Funció
-    participant D as Dades
+    participant D as Estat en memòria didàctic
     B->>A: POST /orders
     A->>F: Invoca handler(event, context)
-    F->>F: Valida i processa
-    F->>D: Desa comanda
+    F->>F: Valida
+    F->>D: Afegeix comanda
     D-->>F: Resultat
     F-->>A: Resposta estructurada
     A-->>B: HTML de confirmació
@@ -114,18 +114,22 @@ sequenceDiagram
 
 ## EDA
 
+La implementació local usa un bus síncron en memòria: el consumidor s'executa abans de retornar la resposta. Un broker real podria processar l'esdeveniment de manera asíncrona.
+
 ```mermaid
 sequenceDiagram
     participant B as Navegador
     participant O as Servei de comandes
-    participant E as Bus didàctic
+    participant E as Bus didàctic síncron
     participant S as Consumidor d'estoc
     B->>O: POST /orders
     O->>O: Registra comanda
     O->>E: Publica OrderCreated
-    O-->>B: Comanda acceptada
-    E->>S: Entrega OrderCreated
+    E->>S: Entrega esdeveniment
     S->>S: Actualitza estoc
+    S-->>E: Processament acabat
+    E-->>O: Retorna
+    O-->>B: Comanda acceptada
 ```
 
 ## MVC
